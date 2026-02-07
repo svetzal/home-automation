@@ -1,0 +1,54 @@
+[project]
+name = "ha-control"
+version = "0.1.0"
+description = "CLI tool for Home Assistant automation"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.31",
+    "typer>=0.9",
+    "rich>=13.0",
+    "python-dotenv>=1.0",
+]
+
+[project.scripts]
+ha = "ha_control.cli:app"
+
+[project.optional-dependencies]
+docs = ["mkdocs>=1.6", "mkdocs-material>=9.5"]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "pytest-mock>=3.12",
+    "ruff>=0.4",
+    "pip-audit>=2.7",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ha_control"]
+
+[tool.ruff]
+target-version = "py311"
+src = ["src"]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["ha_control"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers -v"
+
+[tool.coverage.run]
+source = ["ha_control"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 0
