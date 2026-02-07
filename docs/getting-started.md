@@ -18,7 +18,7 @@
 
 ```bash
 # Clone the repo
-git clone <your-repo-url> && cd home-automation
+git clone https://github.com/svetzal/home-automation.git && cd home-automation
 
 # Install with uv (recommended)
 uv pip install -e .

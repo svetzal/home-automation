@@ -1,5 +1,7 @@
 site_name: ha-control
 site_description: CLI tool for Home Assistant automation
+repo_url: https://github.com/svetzal/home-automation
+repo_name: svetzal/home-automation
 
 theme:
   name: material
